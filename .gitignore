@@ -1,0 +1,29 @@
+# Arquivos de ambiente / chaves privadas
+.env
+
+# Banco de dados local
+easytracker.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Binário compilado
+easytracker
+
+# Arquivos objeto e compilação
+*.o
+*.out
+*.exe
+build/
+dist/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Arquivos temporários
+*.log
+*.tmp

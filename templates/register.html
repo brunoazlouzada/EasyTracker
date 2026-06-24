@@ -1,0 +1,258 @@
+
+<div>
+  
+  <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.5rem;">
+    <div class="register-logo-wrap"><img src="/static/logo.png" alt="Logo EasyTracker" class="register-logo"></div>
+    <span style="font-weight:700;font-size:1.05rem;">EasyTracker</span>
+  </div>
+
+  
+  <div class="ob-progress-bar"><div class="ob-progress-fill" id="ob-fill" style="width:25%"></div></div>
+  <div class="ob-dots">
+    <span class="ob-dot active" id="dot-1">1</span>
+    <span class="ob-dot" id="dot-2">2</span>
+    <span class="ob-dot" id="dot-3">3</span>
+    <span class="ob-dot" id="dot-4">4</span>
+  </div>
+
+  <form id="ob-form" action="/cadastro" method="POST" novalidate>
+    [[CSRF]]
+
+    
+    <div class="ob-step active" id="ob-step-1">
+      
+      <h2>Criar conta</h2>
+      <p class="subtitle">Preencha os dados para salvar seus registros.</p>
+      [[ERRO]]
+      <div><label>Nome</label>
+        <input name="nome" type="text" placeholder="Seu nome" id="ob-nome"
+          autocomplete="name" value="[[NOME]]">
+      </div>
+      <div><label>Email</label>
+        <input name="email" type="email" placeholder="seu@email.com" id="ob-email"
+          autocomplete="email" value="[[EMAIL]]">
+      </div>
+      <div><label>Senha</label>
+        <input name="senha" type="password" placeholder="Mínimo 8 caracteres"
+          id="ob-senha" autocomplete="new-password">
+      </div>
+      <div><label>Confirmar senha</label>
+        <input name="confirmacao" type="password" placeholder="Repita a senha"
+          id="ob-conf" autocomplete="new-password">
+      </div>
+      <div id="err-1" class="ob-err" style="display:none"></div>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:.5rem"
+        onclick="nextStep(1)">Continuar</button>
+      <p class="auth-footer">Já tem conta? <a href="/login">Entrar</a></p>
+    </div>
+
+    
+    <div class="ob-step" id="ob-step-2">
+      
+      <h2>Dados pessoais</h2>
+      <p class="subtitle">Essas informações entram no cálculo do metabolismo basal.</p>
+      <label style="display:block;margin-bottom:.5rem;font-size:.85rem;font-weight:500;color:var(--muted)">Sexo biológico</label>
+      <div class="choice-grid">
+        <div class="choice-card" id="card-M" data-value="M" onclick="selCard(this,'sexo')">
+          Masculino
+        </div>
+        <div class="choice-card" id="card-F" data-value="F" onclick="selCard(this,'sexo')">
+          Feminino
+        </div>
+      </div>
+      <input type="hidden" name="sexo" id="input-sexo" value="[[SEXO]]">
+      <div><label>Idade</label>
+        <input name="idade" type="number" min="10" max="100"
+          placeholder="Ex.: 28" id="ob-idade" value="[[IDADE]]">
+      </div>
+      <div id="err-2" class="ob-err" style="display:none"></div>
+      <div class="ob-nav">
+        <button type="button" class="btn btn-secondary" onclick="goStep(1)">&#x2190; Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continuar</button>
+      </div>
+    </div>
+
+    
+    <div class="ob-step" id="ob-step-3">
+      
+      <h2>Medidas</h2>
+      <p class="subtitle">Informe peso e altura atuais.</p>
+      <div><label>Peso atual (kg)</label>
+        <input name="peso" type="number" min="30" max="300" step="0.1"
+          placeholder="Ex.: 75.5" id="ob-peso" value="[[PESO]]">
+      </div>
+      <div><label>Altura (cm)</label>
+        <input name="altura" type="number" min="100" max="250"
+          placeholder="Ex.: 175" id="ob-altura" value="[[ALTURA]]">
+      </div>
+      <div id="err-3" class="ob-err" style="display:none"></div>
+      <div class="ob-nav">
+        <button type="button" class="btn btn-secondary" onclick="goStep(2)">&#x2190; Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continuar</button>
+      </div>
+    </div>
+
+    
+    <div class="ob-step" id="ob-step-4">
+      
+      <h2>Objetivo</h2>
+      <p class="subtitle">Escolha uma referência para acompanhar sua rotina.</p>
+      <div class="goal-grid">
+        <div class="goal-card" data-value="emagrecer" onclick="selCard(this,'objetivo')">
+          
+          <div><div class="gc-title">Emagrecer</div><div class="gc-desc">Déficit calórico</div></div>
+        </div>
+        <div class="goal-card" data-value="manter" onclick="selCard(this,'objetivo')">
+          
+          <div><div class="gc-title">Manter peso</div><div class="gc-desc">Equilíbrio calórico</div></div>
+        </div>
+        <div class="goal-card" data-value="massa" onclick="selCard(this,'objetivo')">
+          
+          <div><div class="gc-title">Ganhar massa</div><div class="gc-desc">Superávit calórico</div></div>
+        </div>
+      </div>
+      <input type="hidden" name="objetivo" id="input-objetivo" value="[[OBJETIVO]]">
+      <div id="err-4" class="ob-err" style="display:none"></div>
+      <div class="ob-nav">
+        <button type="button" class="btn btn-secondary" onclick="goStep(3)">&#x2190; Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep(4)">Ver cálculo</button>
+      </div>
+    </div>
+
+    
+    <div class="ob-step" id="ob-step-result">
+      
+      <h2>Metabolismo basal</h2>
+      <p class="subtitle">Valor aproximado para manter o corpo em repouso.</p>
+      <div class="tmb-box">
+        <div class="tmb-number" id="tmb-val">0</div>
+        <div class="tmb-unit">kcal / dia</div>
+        <div class="tmb-tag" id="tmb-tag"></div>
+      </div>
+      <p class="tmb-info" id="tmb-info"></p>
+      <div class="ob-nav">
+        <button type="button" class="btn btn-secondary" onclick="goStep(4)">&#x2190; Voltar</button>
+        <button type="submit" class="btn btn-primary">Salvar cadastro</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+var obCur = 1;
+var STEPS = 4;
+
+function goStep(n) {
+  var prev = (n === 'result') ? null : document.getElementById('ob-step-' + obCur);
+  if (prev) prev.classList.remove('active');
+  if (n === 'result') {
+    document.getElementById('ob-step-result').classList.add('active');
+    setProgress(STEPS, true);
+  } else {
+    document.getElementById('ob-step-' + n).classList.add('active');
+    obCur = n;
+    setProgress(n, false);
+  }
+  window.scrollTo(0,0);
+}
+
+function setProgress(step, done) {
+  var pct = done ? 100 : Math.round(step / STEPS * 100);
+  document.getElementById('ob-fill').style.width = pct + '%';
+  for (var i = 1; i <= STEPS; i++) {
+    var d = document.getElementById('dot-' + i);
+    d.classList.remove('active','done');
+    if (done || i < step) d.classList.add('done');
+    else if (i === step) d.classList.add('active');
+  }
+}
+
+function showErr(n, msg) {
+  var el = document.getElementById('err-' + n);
+  el.textContent = msg; el.style.display = 'block';
+}
+function clearErr(n) {
+  var el = document.getElementById('err-' + n);
+  el.textContent = ''; el.style.display = 'none';
+}
+
+function selCard(el, name) {
+  el.parentElement.querySelectorAll('.choice-card,.goal-card').forEach(function(c) {
+    c.classList.remove('selected');
+  });
+  el.classList.add('selected');
+  document.getElementById('input-' + name).value = el.dataset.value;
+}
+
+function nextStep(n) {
+  clearErr(n);
+  if (n === 1) {
+    var nome  = document.getElementById('ob-nome').value.trim();
+    var email = document.getElementById('ob-email').value.trim();
+    var senha = document.getElementById('ob-senha').value;
+    var conf  = document.getElementById('ob-conf').value;
+    if (nome.length < 2)             return showErr(1,'Nome deve ter pelo menos 2 caracteres.');
+    if (email.indexOf('@') < 1)      return showErr(1,'Email inválido.');
+    if (senha.length < 8)            return showErr(1,'Senha deve ter pelo menos 8 caracteres.');
+    if (senha !== conf)              return showErr(1,'As senhas não coincidem.');
+    goStep(2);
+  } else if (n === 2) {
+    var sexo  = document.getElementById('input-sexo').value;
+    var idade = parseInt(document.getElementById('ob-idade').value);
+    if (!sexo)                        return showErr(2,'Selecione o sexo biológico.');
+    if (!idade||idade<10||idade>100)  return showErr(2,'Informe uma idade válida (10–100 anos).');
+    goStep(3);
+  } else if (n === 3) {
+    var peso   = parseFloat(document.getElementById('ob-peso').value);
+    var altura = parseInt(document.getElementById('ob-altura').value);
+    if (!peso||peso<30||peso>300)      return showErr(3,'Peso inválido (30–300 kg).');
+    if (!altura||altura<100||altura>250) return showErr(3,'Altura inválida (100–250 cm).');
+    goStep(4);
+  } else if (n === 4) {
+    var obj = document.getElementById('input-objetivo').value;
+    if (!obj) return showErr(4,'Selecione um objetivo.');
+    showResult();
+  }
+}
+
+function showResult() {
+  var sexo   = document.getElementById('input-sexo').value;
+  var idade  = parseInt(document.getElementById('ob-idade').value);
+  var peso   = parseFloat(document.getElementById('ob-peso').value);
+  var altura = parseInt(document.getElementById('ob-altura').value);
+  var obj    = document.getElementById('input-objetivo').value;
+  var base   = 10*peso + 6.25*altura - 5*idade;
+  var tmb    = Math.round(base + (sexo==='M' ? 5 : -161));
+  var labels = {emagrecer:'Emagrecer',manter:'Manter peso',massa:'Ganhar massa'};
+  var infos  = {
+    emagrecer: 'Para emagrecer, a ideia é acompanhar o consumo e manter um déficit calórico com cuidado.',
+    manter:    'Para manter o peso, use esse valor como uma referência inicial do gasto diário.',
+    massa:     'Para ganhar massa, acompanhe o consumo e busque um pequeno superávit com treino adequado.'
+  };
+  document.getElementById('tmb-tag').innerHTML  = labels[obj] || '';
+  document.getElementById('tmb-info').textContent = infos[obj]  || '';
+  goStep('result');
+  animCount(0, tmb, document.getElementById('tmb-val'), 1100);
+}
+
+function animCount(from, to, el, ms) {
+  var start = null;
+  function tick(ts) {
+    if (!start) start = ts;
+    var p = Math.min((ts-start)/ms, 1);
+    var e = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(from+(to-from)*e).toLocaleString('pt-BR');
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// Mantém as seleções ao voltar para o formulário.
+(function() {
+  var sv = document.getElementById('input-sexo').value;
+  if (sv) { var c = document.getElementById('card-'+sv); if(c) c.classList.add('selected'); }
+  var ov = document.getElementById('input-objetivo').value;
+  if (ov) { var g = document.querySelector('.goal-card[data-value="'+ov+'"]'); if(g) g.classList.add('selected'); }
+})();
+</script>
